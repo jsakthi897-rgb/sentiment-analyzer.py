@@ -1,0 +1,30 @@
+from textblob import TextBlob
+
+print("================================")
+print("     SENTIMENT ANALYZER")
+print("================================")
+
+def analyze_sentiment(text):
+    blob = TextBlob(text)
+    polarity = blob.sentiment.polarity
+
+    print("\nYour Text:", text)
+    print("Polarity Score:", polarity)
+
+    if polarity > 0:
+        print("Sentiment: POSITIVE 😊")
+    elif polarity < 0:
+        print("Sentiment: NEGATIVE 😞")
+    else:
+        print("Sentiment: NEUTRAL 😐")
+
+while True:
+    text = input("\nEnter your sentence (or type exit): ")
+
+    if text.lower() == "exit":
+        print("Thank you for using Sentiment Analyzer!")
+        break
+    elif text.strip() == "":
+        print("Please enter some text.")
+    else:
+        analyze_sentiment(text)
